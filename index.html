@@ -138,6 +138,13 @@
     transition:background .15s ease,transform .12s ease}
   .golink:hover{background:#000}
   .golink:active{transform:scale(.98)}
+  .dlcmd{display:flex;align-items:center;gap:8px;margin-top:10px;background:#f8f7f4;border:1px solid var(--line);
+    border-radius:9px;padding:8px 10px}
+  .dlcmd code{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+    color:var(--ink-2);word-break:break-all;line-height:1.55}
+  .cp{flex:none;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:11px;
+    padding:4px 9px;border-radius:6px;cursor:pointer;transition:border-color .15s,color .15s}
+  .cp:hover{border-color:var(--ink);color:var(--ink)}
 
   .evidence-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);cursor:pointer;
     user-select:none;padding:7px 0;transition:color .15s ease}
@@ -269,7 +276,7 @@
   <div class="footer" id="footer"></div>
 </div>
 
-<script src="data/seed.js?v=20261130g-opensource"></script>
+<script src="data/seed.js?v=20261130h-download"></script>
 <script>
 (function(){
   var D = window.SEED_DATA;
@@ -387,21 +394,24 @@
     var esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
     // 费用与使用区块（价格/入口均待核实，诚实标注）
     var costBox = function(it){
-      var p = it.pricing||{}, l = it.link||{};
+      var p = it.pricing||{}, l = it.link||{}, d = it.download||{};
+      var isSkill = it.category==='skill';
       return '<div class="costbox">'+
-        '<div class="cost-head"><span class="label">费用与使用</span><span class="cost-pending">价格待核实</span></div>'+
+        '<div class="cost-head"><span class="label">'+(isSkill?'下载 / 安装':'费用与使用')+'</span><span class="cost-pending">'+(isSkill?'来源已核实':'价格待核实')+'</span></div>'+
         '<div class="cost-row"><span class="k">计费模式</span><span class="v">'+esc(p.type||'以官网为准')+'</span></div>'+
         '<div class="cost-row"><span class="k">免费档</span><span class="v">'+esc(p.free||'以官网为准')+'</span></div>'+
         '<div class="cost-row"><span class="k">付费档</span><span class="v">'+esc(p.paid||'以官网为准')+'</span></div>'+
         (p.note ? '<div class="cost-row"><span class="k">备注</span><span class="v">'+esc(p.note)+'</span></div>' : '')+
-        (l.url ? '<a class="golink" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">前往 '+esc(l.label||'官网')+' <span aria-hidden="true">↗</span></a>' : '')+
+        (isSkill && d.cmd ? '<div class="dlcmd"><code>'+esc(d.cmd)+'</code><button class="cp" type="button" data-cmd="'+esc(d.cmd)+'">复制</button></div>' : '')+
+        (l.url ? '<a class="golink" href="'+esc(d.url||l.url)+'" target="_blank" rel="noopener noreferrer">'+(isSkill ? esc(d.label||'下载 ZIP / 安装说明') : '前往 '+esc(l.label||'官网'))+' <span aria-hidden="true">↗</span></a>' : '')+
       '</div>';
     };
     var altCost = function(it){
-      var p = it.pricing||{}, l = it.link||{};
+      var p = it.pricing||{}, l = it.link||{}, d = it.download||{};
+      var isSkill = it.category==='skill';
       var short = p.type || p.paid || '费用见官网';
       return '<span class="acost">'+esc(short)+'</span>'+
-        (l.url ? '<a class="alnk" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">使用 ↗</a>' : '');
+        (l.url ? '<a class="alnk" href="'+esc(d.url||l.url)+'" target="_blank" rel="noopener noreferrer">'+(isSkill?'下载 ↗':'使用 ↗')+'</a>' : '');
     };
 
     var whyInner;
@@ -474,6 +484,24 @@
 
     result.innerHTML = html;
     result.classList.add('show');
+    // 复制安装命令（file:// 与在线均可用）
+    function fallbackCopy(btn, cmd, done){
+      var ta = document.createElement('textarea');
+      ta.value = cmd; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ btn.textContent = '请手动复制'; }
+      document.body.removeChild(ta);
+    }
+    result.querySelectorAll('.cp').forEach(function(btn){
+      btn.onclick = function(){
+        var cmd = btn.getAttribute('data-cmd') || '';
+        function done(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(cmd).then(done, function(){ fallbackCopy(btn, cmd, done); });
+        } else { fallbackCopy(btn, cmd, done); }
+      };
+    });
     var tog = $('evTog');
     function toggleEv(){
       $('ev').classList.toggle('show');
