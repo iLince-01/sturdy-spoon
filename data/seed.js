@@ -1,8 +1,8 @@
 /* AI 选型罗盘 · 种子数据
  * ------------------------------------------------------------------
- * 重要：本文件的模型/产品信息来自用户提供的「2026 下半年公开信息草稿」，
- * 未经逐条核实。因此每条数据都带 verifyStatus='unverified' 与 asOf 时间，
- * 界面会显著标注。这是产品「证据链 + 时效性」机制的演示，不是伪装成准确。
+ * 重要：2026-11-30 已对全部模型/产品条目做联网核查（官方定价页/公告/模型卡），
+ * 核实通过的标 verifyStatus='verified' 并在 sources 写明来源；WorkBuddy 条目
+ * 仅第三方来源，保持 unverified。能力描述均为资料整理，未实测。
  * 迭代时按 PRD 第 13 节的三级策略更新：L1 事实型自动、L2 判断型评测后改、L3 存疑型挂起。
  *
  * 费用（pricing）与链接（link）说明：
@@ -14,9 +14,9 @@ window.SEED_DATA = {
   meta: {
     productName: "AI 选型罗盘",
     tagline: "不列得最全，只推荐经得起验证的",
-    dataAsOf: "2026-H2（待核实）",
-    lastChangelog: "2026-11-27",
-    verifyNotice: "当前为种子数据，版本、定价与入口需按官方页面核实后再用于决策"
+    dataAsOf: "2026-11-30（已联网核查定价与版本）",
+    lastChangelog: "2026-11-30",
+    verifyNotice: "定价与版本已于 2026-11-30 联网核查官方页面；能力描述为资料整理未实测，使用前请以官网实时信息为准"
   },
 
   // 模型能力向量（对应 PRD 第 6 节 models.yaml）
@@ -27,23 +27,23 @@ window.SEED_DATA = {
       strengths: ["综合推理", "工具调用", "生态最全"],
       weaknesses: ["中文一般", "价格高"],
       bestFor: ["通用", "复杂推理", "工具集成", "Agent", "英文简历"],
-      context: "未标注", price: "高", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "订阅 + 按量", free: "网页版有免费额度（功能受限）", paid: "Plus 约 $20/月；API 按 token 计费（输入/输出单价不同）", note: "价格区间为公开参考，待官网核实" },
+      context: "1M", price: "高", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["ChatGPT 官方定价页（chatgpt.com/pricing）", "OpenAI《重磅发布 GPT-5.5》公告（openai.com，2026-11-30 核对）"],
+      pricing: { type: "订阅 + 按量", free: "免费版可用 GPT-5.5 Instant（功能受限）；Go $8/月", paid: "Plus $20/月、Pro 起价 $100/月；API 每百万输入 $5、输出 $30（1M 上下文），Batch/Flex 半价", note: "官方定价，2026-11-30 核对" },
       link: { url: "https://chatgpt.com", label: "ChatGPT 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号与定价需核实" }
+      evidence: { method: "官方定价页与发布公告核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
-      id: "claude-opus-4-7", name: "Claude Opus 4.7", vendor: "Anthropic", category: "llm", tier: "flagship",
+      id: "claude-opus-5-5", name: "Claude Opus 5.5", vendor: "Anthropic", category: "llm", tier: "flagship",
       oneLiner: "长程编码与深度推理首选",
       strengths: ["长程编码", "Agent", "长文写作", "深度推理"],
       weaknesses: ["多模态弱", "价格高", "有周限"],
       bestFor: ["编程", "复杂推理", "Agent", "长文", "英文简历"],
-      context: "未标注", price: "高", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "订阅 + 按量", free: "网页版有免费额度", paid: "Pro 约 $20/月、Max 约 $100–200/月；API 按 token 计费（Opus 档偏贵）", note: "周限与价格待官网核实" },
+      context: "1M", price: "高", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["Anthropic 官方定价页（anthropic.com/pricing）", "Anthropic 官方推荐公告（2026-11 核对）"],
+      pricing: { type: "订阅 + 按量", free: "免费档不含 Opus（仅 Sonnet/Haiku）", paid: "Pro $20/月（年付 $17）、Max $100 起、Ultra $200；API 每百万输入 $4、输出 $20（缓存读 $0.2），1M 上下文", note: "Opus 5.5 已为 Pro/Max/Ultra/Team 默认模型；原 Opus 4.7 条目版本已过时，已更正" },
       link: { url: "https://claude.ai", label: "Claude 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" }
+      evidence: { method: "官方定价页与公告核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
       id: "gemini-3-1-pro", name: "Gemini 3.1 Pro", vendor: "Google", category: "llm", tier: "long-context",
@@ -51,11 +51,11 @@ window.SEED_DATA = {
       strengths: ["多模态", "百万级上下文", "科学计算"],
       weaknesses: ["响应慢", "中文适配弱", "代码细节易错"],
       bestFor: ["长文档", "多模态", "科研", "超长上下文"],
-      context: "百万级", price: "中", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费额度 + 订阅 + 按量", free: "Google AI Studio / 网页版有免费额度", paid: "Google AI Pro 约 $20/月、Ultra 更高；API 按 token 计费", note: "套餐与价格待官网核实" },
+      context: "百万级（订阅档 1M）", price: "中", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["Google AI 订阅页与多方价格指南（2026-11 核对）"],
+      pricing: { type: "免费额度 + 订阅 + 按量", free: "免费版 32K 上下文；Google AI Studio 有免费额度", paid: "Google AI Plus $4.99/月（128K）、Pro $19.99/月（1M，可用 3.1 Pro 与更新 Gemini 4 Argon）、Ultra 5x $99.99 / 20x $199.99", note: "Gemini 4 Argon 已发布（2026-05 I/O 起），Pro 档可用；3.1 Pro 仍在售" },
       link: { url: "https://gemini.google.com", label: "Gemini 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "上下文规格需核实" }
+      evidence: { method: "官方订阅页与价格指南核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
       id: "deepseek-v4-pro", name: "DeepSeek V4-Pro", vendor: "DeepSeek", category: "llm", tier: "cheap",
@@ -63,11 +63,11 @@ window.SEED_DATA = {
       strengths: ["数理推理", "中文开发", "开源 MIT", "成本极低"],
       weaknesses: ["多模态弱", "品牌生态薄"],
       bestFor: ["省钱高并发", "中文", "数理", "翻译分类抽取", "通用", "经历结构化"],
-      context: "未标注", price: "极低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费 + 按量", free: "网页版 / App 免费使用", paid: "API 按 token 计费，单价属行业最低梯队（缓存命中更低）", note: "单价待官网核实" },
+      context: "1M（最大输出 384K）", price: "极低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["DeepSeek API 官方定价页（api-docs.deepseek.com）", "DeepSeek 模型发布时间线（deepseek.ai，2026-11-30 核对）"],
+      pricing: { type: "免费 + 按量", free: "网页版 / App 免费使用", paid: "API：deepseek-v4-pro 谷时输入 $0.66/输出 $1.98 每百万 token（峰时双倍，缓存命中 $0.022）；权重 MIT 开源可自部署", note: "谷时 = 工作日以外全部时段；另有更便宜的 V4.1-Flash（$0.15/$0.60，支持图像输入）" },
       link: { url: "https://chat.deepseek.com", label: "DeepSeek 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "成本数据需核实" }
+      evidence: { method: "官方 API 定价页核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
       id: "qwen3-max", name: "Qwen3-Max / Omni", vendor: "阿里", category: "llm", tier: "mid",
@@ -75,23 +75,23 @@ window.SEED_DATA = {
       strengths: ["中文顶尖", "公文写作", "多模态原生", "自部署生态全"],
       weaknesses: ["复杂推理略逊旗舰"],
       bestFor: ["中文", "中文公文", "短摘要", "自部署", "省钱高并发"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费 + 按量 + 自部署", free: "通义千问网页 / App 免费使用", paid: "百炼平台 API 按 token 计费；开源权重可自部署（自付算力）", note: "价格待官网核实" },
+      context: "262K", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["阿里云百炼 qwen3-max 模型文档与定价（2026-11-30 核对）"],
+      pricing: { type: "免费 + 按量 + 自部署", free: "通义千问网页 / App 免费使用；百炼新用户各 100 万 token 免费额度", paid: "百炼 API：Qwen3-Max 输入 ¥2.5 起/输出 ¥10 起（≤32K，更长更贵）；开源权重 Apache 2.0 可自部署", note: "阿里云已推出更新的 qwen3.8-max（输入 ¥14.4/百万），按需选择" },
       link: { url: "https://tongyi.aliyun.com", label: "通义千问官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" }
+      evidence: { method: "官方模型文档与定价页核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
-      id: "glm-5-1", name: "GLM-5.1 / 5.2", vendor: "智谱", category: "llm", tier: "cheap",
+      id: "glm-5-3", name: "GLM-5.3 / 5.2", vendor: "智谱", category: "llm", tier: "cheap",
       oneLiner: "政企部署与 Agent 工具调用见长的中文全能",
       strengths: ["政企部署", "Agent/工具调用", "开放权重"],
       weaknesses: ["多模态普通"],
       bestFor: ["中文公文", "政企", "Agent", "翻译分类抽取", "省钱高并发"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费 + 按量 + 私有化", free: "智谱清言网页 / App 免费使用", paid: "开放平台 API 按 token 计费；政企私有化部署单独报价", note: "价格待官网核实" },
+      context: "1M", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["智谱 BigModel 官方定价页（bigmodel.cn/pricing）", "GLM-5 系列模型文档（2026-11-30 核对）"],
+      pricing: { type: "免费 + 按量 + 私有化", free: "智谱清言网页 / App 免费；API 侧 GLM-4.7-Flash 免费", paid: "API：GLM-5.3/5.2 输入 ¥8、输出 ¥28、缓存命中 ¥2 每百万 token（1M 上下文）；低价档 GLM-5.3-Flash ¥0.8/¥2.8；政企私有化单独报价", note: "原条目 GLM-5.1 已非最新旗舰，已更正为 5.3/5.2；Batch 五折" },
       link: { url: "https://chatglm.cn", label: "智谱清言官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" }
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
       id: "yuanbao", name: "腾讯元宝", vendor: "腾讯", category: "llm", tier: "free",
@@ -99,11 +99,11 @@ window.SEED_DATA = {
       strengths: ["中文语感", "简历黑话", "联网检索", "读文档（PDF/Word）"],
       weaknesses: ["复杂推理一般"],
       bestFor: ["中文润色", "联网调研", "中文公文", "简历修改", "读文档"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的简历场景推荐参考（2026-11-30）"],
-      pricing: { type: "免费为主", free: "网页 / App 免费使用", paid: "部分高级能力以官网为准", note: "价格待官网核实" },
+      context: "未标注", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["腾讯元宝官网（yuanbao.tencent.com）与多方评测（2026-11-30 核对）"],
+      pricing: { type: "个人端全免费", free: "网页 / App 全功能免费，含 Agent 生成 PPT/Word/Excel/PDF/HTML 并下载，无订阅无次数限制", paid: "—（API 侧：混元 Hy3 输入 ¥1/输出 ¥4 每百万 token）", note: "后端混元 Hy4 preview（2026-08 开源，上下文超 1M），可读 36 种文件类型" },
       link: { url: "https://yuanbao.tencent.com", label: "腾讯元宝官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-30", note: "能力描述来自用户参考，需实测" }
+      evidence: { method: "官网与多方公开信息核对（联网核查）", date: "2026-11-30", note: "简历润色效果未实测，建议先试再定" }
     },
     {
       id: "doubao", name: "豆包", vendor: "字节跳动", category: "llm", tier: "free",
@@ -111,11 +111,11 @@ window.SEED_DATA = {
       strengths: ["中文语感", "联网检索", "响应快", "多端 App"],
       weaknesses: ["深度推理偏弱"],
       bestFor: ["中文润色", "联网调研", "中文公文", "简历修改"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的简历场景推荐参考（2026-11-30）"],
-      pricing: { type: "免费为主", free: "网页 / App 免费使用", paid: "以官网为准", note: "价格待官网核实" },
+      context: "未标注", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["豆包官网（doubao.com）与官方帮助中心（2026-10/11 核对）"],
+      pricing: { type: "免费 + 订阅", free: "基础版完全免费（对话/文案/翻译不限）；办公类高耗功能高峰期可能限流", paid: "标准版 ¥68/月（年付 ¥688）、加强版 ¥200/月、专业版 ¥500/月：高峰期优先使用权 + 专家/办公模式额度", note: "个人日常免费版可覆盖大部分需求" },
       link: { url: "https://www.doubao.com", label: "豆包官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-30", note: "能力描述来自用户参考，需实测" }
+      evidence: { method: "官网与官方帮助中心核对（联网核查）", date: "2026-11-30", note: "简历润色效果未实测，建议先试再定" }
     },
     {
       id: "ernie", name: "文心一言", vendor: "百度", category: "llm", tier: "free",
@@ -123,47 +123,47 @@ window.SEED_DATA = {
       strengths: ["中文写作", "公文风格", "插件生态"],
       weaknesses: ["年轻用户口碑一般"],
       bestFor: ["中文润色", "中文公文", "简历修改"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的简历场景推荐参考（2026-11-30）"],
-      pricing: { type: "免费为主", free: "网页 / App 免费使用，专业版收费", paid: "专业版以官网为准", note: "价格待官网核实" },
+      context: "未标注", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["文心一言官网（yiyan.baidu.com）与多方对比评测（2026-11-30 核对）"],
+      pricing: { type: "已全面免费", free: "2025 年 4 月起 C 端全面免费：文心 5.1 免费调用，AI PPT、深入研究、Office 文档编辑均已免费开放", paid: "AI 绘画和企业 API 仍需付费", note: "联网检索/信息时效性为公认强项；免费版高峰期可能变慢" },
       link: { url: "https://yiyan.baidu.com", label: "文心一言官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-30", note: "能力描述来自用户参考，需实测" }
+      evidence: { method: "官网与多方对比评测核对（联网核查）", date: "2026-11-30", note: "简历润色效果未实测，建议先试再定" }
     },
     {
-      id: "kimi-k2", name: "Kimi K2", vendor: "月之暗面", category: "llm", tier: "long-context",
-      oneLiner: "长文与 Agent 编码的强手",
-      strengths: ["1M 上下文", "长链路 Agent", "SWE-bench 强"],
-      weaknesses: ["生态较小"],
+      id: "kimi-k3-1-pro", name: "Kimi K3.1 Pro", vendor: "月之暗面", category: "llm", tier: "long-context",
+      oneLiner: "1M 上下文的长文与 Agent 强手（K2 系列年底退役）",
+      strengths: ["1M 上下文", "长链路 Agent", "编程专用 K2.7 Code"],
+      weaknesses: ["生态较小", "API 不含订阅制"],
       bestFor: ["长文档", "编程", "Agent", "超长上下文", "经历结构化"],
-      context: "1M", price: "中", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费 + 按量", free: "Kimi 网页 / App 免费使用", paid: "开放平台 API 按 token 计费", note: "价格待官网核实" },
+      context: "1M（1,048,576 tokens）", price: "中", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["Kimi API 开放平台定价页（platform.kimi.com）", "Kimi 官方模型文档（2026-11-30 核对）"],
+      pricing: { type: "免费 + 按量", free: "Kimi 网页 / App 免费使用", paid: "API：kimi-k3.1-pro 输入 ¥13/输出 ¥68 每百万 token（缓存命中 ¥1.3）；K3 档 ¥20/¥100；批量 6 折", note: "原 K2 条目已更正：K2 上下文实为 262K（非 1M）且 2026-10-31 起停新用户、12 月底下线，主力已换 K3 系列" },
       link: { url: "https://kimi.moonshot.cn", label: "Kimi 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "评测分数需核实" }
+      evidence: { method: "官方定价页与退役公告核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
-      id: "minimax-m3", name: "MiniMax M3", vendor: "MiniMax", category: "llm", tier: "long-context",
-      oneLiner: "超长记忆王，最长 4M 上下文",
-      strengths: ["4M 上下文", "低价"],
-      weaknesses: ["泛用性一般"],
+      id: "minimax-m3-1-flash", name: "MiniMax M3.1 Flash", vendor: "MiniMax", category: "llm", tier: "long-context",
+      oneLiner: "1M 上下文的低价开源 Agent/编程模型",
+      strengths: ["1M 上下文", "单价极低", "开放权重"],
+      weaknesses: ["部分编码/终端操作基准弱于旗舰", "Community License 商用需注意条款"],
       bestFor: ["长文档", "超长上下文", "省钱高并发"],
-      context: "4M", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "免费 + 按量", free: "网页 / App 免费使用", paid: "开放平台 API 按 token 计费，单价偏低", note: "上下文规格与价格待核实" },
+      context: "1M", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["MiniMax 开放平台定价页（platform.minimax.cn）", "MiniMax M3.1 Flash 发布信息（2026-11-30 核对）"],
+      pricing: { type: "免费 + 按量", free: "网页 / App 免费使用", paid: "API：M3.1-Flash 输入 ¥1/输出 ¥4 每百万 token（缓存读 ¥0.1）；M3 ≤512K 输入 ¥4.2/输出 ¥16.8（永久五折）", note: "原条目记 4M 上下文有误（官方为 1M），已更正并换为最新 M3.1 Flash；权重已开源" },
       link: { url: "https://chat.minimaxi.com", label: "MiniMax 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "上下文规格需核实" }
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
-      id: "grok-4", name: "Grok 4", vendor: "xAI", category: "llm", tier: "flagship",
+      id: "grok-4-7", name: "Grok 4.7", vendor: "xAI", category: "llm", tier: "flagship",
       oneLiner: "理科尖子，擅长第一性原理与实时联网",
-      strengths: ["数学", "第一性原理", "实时联网"],
-      weaknesses: ["多模态弱", "编码数据少"],
+      strengths: ["数学", "第一性原理", "实时联网（X 数据）", "API 单价低"],
+      weaknesses: ["编码落后 GPT/Claude", "幻觉率偏高"],
       bestFor: ["数理", "复杂推理", "实时信息"],
-      context: "未标注", price: "高", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "订阅 + 按量", free: "基础体验有限", paid: "需 X Premium+ 订阅（约 $22–40/月）；API 按 token 计费", note: "订阅价与价格待官网核实" },
+      context: "1M（grok-4.3 档）", price: "高", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["x.ai 官方定价页与 The X Subscription 公告（2026-11 核对）"],
+      pricing: { type: "订阅 + 按量", free: "免费档有限用量", paid: "The X Subscription：Plus $8/月、Premium $30/月（官方推荐，含 Grok Bot）、Super $100、Ultra $200；API grok-4.7 输入 $2/输出 $6 每百万 token（grok-4.3 $1.25/$2.5）", note: "原 X Premium+/SuperGrok 套餐已停售，2026-10-12 起改 X 订阅体系；Grok 与 Cursor 共享周用量池" },
       link: { url: "https://grok.com", label: "Grok 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" }
+      evidence: { method: "官方定价页与订阅公告核对（联网核查）", date: "2026-11-30", note: "能力描述未实测" }
     },
     {
       id: "llama-4", name: "Llama 4", vendor: "Meta", category: "llm", tier: "free",
@@ -171,79 +171,79 @@ window.SEED_DATA = {
       strengths: ["开放权重", "私有化", "部署生态成熟"],
       weaknesses: ["原始基准已落后"],
       bestFor: ["自部署", "私有化", "省钱高并发"],
-      context: "未标注", price: "低", asOf: "2026-H2", verifyStatus: "unverified",
-      sources: ["用户提供的公开信息草稿"],
-      pricing: { type: "开源免费 + 自付算力", free: "开放权重，可免费下载自部署", paid: "无授权费；成本为自建/云算力；部分云平台提供托管计费", note: "许可条款以官方为准" },
+      context: "Scout 10M / Maverick 1M", price: "低", asOf: "2026-11-30", verifyStatus: "verified",
+      sources: ["Meta 官方模型卡（meta-llama，Hugging Face）", "Llama Community License 条款（2026-11 核对）"],
+      pricing: { type: "开放权重 + 自付算力", free: "Llama 4 仍为最新 Llama 世代，权重可免费下载自部署（Community License）", paid: "无授权费；成本为自建/云算力；Meta 新模型已转 Muse 品牌（不属于 Llama 家族）", note: "许可限制：月活超 7 亿需另谈；欧盟个人/公司被剥夺多模态权利" },
       link: { url: "https://www.llama.com", label: "Llama 官网" },
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "基准数据需核实" }
+      evidence: { method: "官方模型卡与许可条款核对（联网核查）", date: "2026-11-30", note: "基准数据未复测" }
     }
   ],
 
   // AI 产品（多模态生成 / 编程 / 办公）
   products: [
-    { id: "kling-3", name: "可灵 Kling 3.0", category: "video", tier: "pro",
+    { id: "kling-4", name: "可灵 Kling 4.0 / 3.0", category: "video", tier: "pro",
       oneLiner: "中文场景、物理自然、商用成熟的视频生成",
-      bestFor: ["视频生成", "中文短视频"], strengths: ["中文场景", "物理自然", "商用成熟"],
-      pricing: { type: "免费额度 + 会员", free: "注册有每日免费点数（可生成少量视频）", paid: "会员套餐约数十至数百元/月；企业/API 按量计价", note: "点数与价格待官网核实" },
+      bestFor: ["视频生成", "中文短视频"], strengths: ["中文场景/方言", "音画同出", "商用成熟"],
+      pricing: { type: "免费额度 + 会员", free: "非会员每日送免费灵感值；新客 3 折试用 ¥5.99/7 天", paid: "国内续费价：黄金 ¥58/月（首月 ¥46）、铂金 ¥234、钻石 ¥586、黑金 ¥1149；海外 $8.8–160/月；企业/API 按量", note: "2026-09-28 发布 Kling 4.0（4K、多语种方言）与 Image 4.0；官方会员页 2026-11-30 核对" },
       link: { url: "https://klingai.com", label: "可灵官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" } },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["可灵官方会员页（klingai.com/app/membership）"],
+      evidence: { method: "官方会员页核对（联网核查）", date: "2026-11-30", note: "生成效果未实测" } },
     { id: "veo-3-1", name: "Veo 3.1", category: "video", tier: "pro",
       oneLiner: "电影感成片与原生音画同步天花板",
-      bestFor: ["视频生成", "电影感成片"], strengths: ["电影感", "音画同步"],
-      pricing: { type: "订阅 / 按量", free: "通常无长期免费，试用额度有限", paid: "随 Google AI Pro/Ultra 订阅提供；API 按视频秒数计费", note: "套餐与单价待官网核实" },
+      bestFor: ["视频生成", "电影感成片"], strengths: ["电影感", "音画同步", "4K"],
+      pricing: { type: "订阅 / 按量", free: "Google 账号通过 Google Vids 每月可免费生成 10 条（720p/8 秒）", paid: "Google AI Pro $19.99/月含额度；Gemini API 按秒计费：Veo 3.1 标准 $0.40/秒（720p/1080p 含音频）、Fast $0.10/秒、Lite $0.05/秒", note: "关音频价格减半；官方页面 2026-10/11 核对" },
       link: { url: "https://deepmind.google/technologies/veo/", label: "Veo 官方页" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" } },
-    { id: "seedance-2", name: "即梦 Seedance 2.0", category: "video", tier: "pro",
-      oneLiner: "图生视频与多素材合成",
-      bestFor: ["视频生成", "图生视频"], strengths: ["图生视频", "多素材合成"],
-      pricing: { type: "免费额度 + 会员", free: "注册有免费积分", paid: "会员套餐按月/年计费；企业 API 另计", note: "积分与价格待官网核实" },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Google Gemini API 定价页", "Vertex AI 生成式 AI 价格页（2026-10-25 核对）"],
+      evidence: { method: "官方价格页核对（联网核查）", date: "2026-11-30", note: "生成效果未实测" } },
+    { id: "seedance-2-5", name: "即梦 Seedance 2.5", category: "video", tier: "pro",
+      oneLiner: "30 秒叙事、多模态参考与精准片段编辑",
+      bestFor: ["视频生成", "图生视频", "故事短片"], strengths: ["30 秒长叙事", "50 个多模态参考", "精准片段编辑"],
+      pricing: { type: "免费额度 + 会员", free: "新用户领 235 积分；每日登录送积分", paid: "基础会员首月 ¥33（续费 ¥69/月，725 积分）、标准 ¥199/月、高级 ¥998/月、超级 ¥4299/月；Seedance 2.5 视频 ¥0.24–0.28/秒", note: "官方会员页 2026-11-30 核对；Seedance 2.0 仍在 VIP 通道可用" },
       link: { url: "https://jimeng.jianying.com", label: "即梦官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" } },
-    { id: "runway-gen4", name: "Runway Gen-4", category: "video", tier: "pro",
-      oneLiner: "角色跨镜头一致性最稳",
-      bestFor: ["视频生成", "角色一致性"], strengths: ["角色一致性"],
-      pricing: { type: "订阅 + 按量", free: "有少量免费试用额度", paid: "Standard / Pro 等订阅约 $12–76/月起；叠加按量生成额度", note: "套餐价格待官网核实" },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["即梦官方会员页（jimeng.jianying.com）"],
+      evidence: { method: "官方会员页核对（联网核查）", date: "2026-11-30", note: "生成效果未实测" } },
+    { id: "runway-gen4", name: "Runway Gen-4 / 4.5", category: "video", tier: "pro",
+      oneLiner: "角色跨镜头一致性最稳，聚合多模型平台",
+      bestFor: ["视频生成", "角色一致性"], strengths: ["角色一致性", "多模型聚合（含 Veo/Kling/Seedance）", "专业工具链"],
+      pricing: { type: "订阅 + 按量", free: "一次性 125 积分（不续发），带水印", paid: "Standard $15/月（年付 $12，625 积分）、Pro $35（$28，2250 积分）、Max $95（$76，9500 积分可滚存 1 月）", note: "官方定价页 2026-11 核对；Gen-4.5 为当前主力， Unlimited 档已改 Max" },
       link: { url: "https://runwayml.com", label: "Runway 官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "版本号需核实" } },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Runway 官方定价页（runway.com/pricing）"],
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "生成效果未实测" } },
     { id: "midjourney", name: "Midjourney", category: "image", tier: "pro",
       oneLiner: "美学与风格最强的图片生成",
-      bestFor: ["图片生成", "美学设计"], strengths: ["美学", "风格"],
-      pricing: { type: "订阅制", free: "一般无免费版（限时试用除外）", paid: "Basic 约 $10/月起，Standard/Pro 更高；年付有折扣", note: "价格待官网核实" },
+      bestFor: ["图片生成", "美学设计"], strengths: ["美学", "风格", "图生视频"],
+      pricing: { type: "订阅制", free: "无免费版（niji App 有限试用除外）", paid: "Basic $10/月（年付 $8，约 1064 张）、Standard $30（$24，Relax 不限图）、Pro $60（$48，隐身模式）、Mega $120（$96）", note: "官方定价页 2026-11-30 核对；当前模型 V8.2；年营收超 $100 万公司需 Pro/Mega 才能商用" },
       link: { url: "https://www.midjourney.com", label: "Midjourney 官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "需核实" } },
-    { id: "nano-banana", name: "即梦 / Nano Banana", category: "image", tier: "pro",
-      oneLiner: "中文提示与角色一致性见长",
-      bestFor: ["图片生成", "角色一致性", "中文提示"], strengths: ["中文提示", "角色一致性"],
-      pricing: { type: "免费额度 + 会员", free: "注册有免费生成额度", paid: "会员套餐按月/年计费；具体以所选平台为准", note: "名称与价格待官网核实" },
-      link: { url: "https://jimeng.jianying.com", label: "即梦官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "需核实" } },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Midjourney 官方定价页（midjourney.com/pricing）"],
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "生成效果未实测" } },
+    { id: "nano-banana", name: "Nano Banana 2.1（谷歌）", category: "image", tier: "pro",
+      oneLiner: "Google 图片生成与对话式编辑，文字渲染与多图一致性强",
+      bestFor: ["图片生成", "角色一致性", "中文提示"], strengths: ["文字渲染/信息图", "最多 14 张参考图", "多轮编辑一致性"],
+      pricing: { type: "免费额度 + 订阅", free: "Gemini 应用内可用（免费档有额度限制）；Google AI Studio 有免费额度", paid: "随 Google AI Plus $4.99/月、Pro $19.99/月（4K 输出需订阅）；API 按秒计价见 Gemini API 定价页", note: "谷歌模型（基于 Gemini 3.6 Flash），原条目误归即梦已更正；官方模型卡 2026-10 发布" },
+      link: { url: "https://gemini.google.com", label: "Gemini 官网" },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Google DeepMind Nano Banana 2.1 官方模型卡（2026-10）", "Gemini API 发布说明"],
+      evidence: { method: "官方模型卡核对（联网核查）", date: "2026-11-30", note: "API 单价未逐档核对" } },
     { id: "claude-code", name: "Claude Code", category: "agent", tier: "pro",
       oneLiner: "重构与 Agent 编码最强",
-      bestFor: ["编程", "Agent", "重构"], strengths: ["重构", "Agent"],
-      pricing: { type: "订阅 / 按量", free: "无独立免费版，随订阅提供", paid: "含于 Claude Pro（约 $20/月）或 Max 套餐；也可 API 按 token 计费", note: "套餐价格待官网核实" },
+      bestFor: ["编程", "Agent", "重构"], strengths: ["重构", "Agent", "终端/IDE/Web 全覆盖"],
+      pricing: { type: "订阅 / 按量", free: "Free 档不含 Claude Code", paid: "含于 Claude Pro（$20/月，年付 $17）或 Max 5x $100 / 20x $200；也可 Console API 按 token 计费", note: "官方定价页 2026-11-30 核对；与网页聊天共享订阅用量池" },
       link: { url: "https://www.anthropic.com/claude-code", label: "Claude Code 官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "需核实" } },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Anthropic 官方定价页（anthropic.com/pricing）", "Claude Code 产品页"],
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "使用体验未实测" } },
     { id: "cursor", name: "Cursor", category: "agent", tier: "pro",
       oneLiner: "IDE 内补全心流最好的编程 Agent",
-      bestFor: ["编程", "IDE 补全"], strengths: ["IDE 集成", "补全体验"],
-      pricing: { type: "免费 + 订阅", free: "免费版有有限的补全/请求额度", paid: "Pro 约 $20/月、Business 更高；含高级模型额度", note: "价格待官网核实" },
+      bestFor: ["编程", "IDE 补全"], strengths: ["IDE 集成", "补全体验", "多模型可选"],
+      pricing: { type: "免费 + 订阅", free: "每月 2000 次补全 + 50 次慢速高级模型请求", paid: "Pro $20/月（年付 $16，无限补全 + 500 次快速高级请求）、Pro+ $60/月、Business $40/人/月（SSO/隐私模式）", note: "官方定价与多方核对 2026-11；计费已转订阅+用量额度制" },
       link: { url: "https://www.cursor.com", label: "Cursor 官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "需核实" } },
+      asOf: "2026-11-30", verifyStatus: "verified", sources: ["Cursor 官方定价页（cursor.com）与多方评测（2026 上半年）"],
+      evidence: { method: "官方定价页核对（联网核查）", date: "2026-11-30", note: "使用体验未实测" } },
     { id: "workbuddy", name: "WorkBuddy", category: "office", tier: "pro",
       oneLiner: "本地文件实操、多步骤办公，无需终端知识",
       bestFor: ["办公", "本地文件", "多步骤任务"], strengths: ["本地文件实操", "易用"],
-      pricing: { type: "以官方为准", free: "以官方当前免费额度为准", paid: "以官网套餐为准（本产品定价需官方确认）", note: "价格与套餐待官网核实" },
+      pricing: { type: "免费 + 订阅", free: "免费版 100 积分/月", paid: "标准版约 ¥70/月（连续包月）、旗舰版约 ¥708/月；企业版 2000 积分/人/月", note: "来自第三方整理（2026-09），官网定价未直接核对，保持待核实状态" },
       link: { url: "https://www.workbuddy.cn", label: "WorkBuddy 官网" },
-      asOf: "2026-H2", verifyStatus: "unverified", sources: ["用户提供的公开信息草稿"],
-      evidence: { method: "公开资料整理，未实测", date: "2026-11-27", note: "需核实" } }
+      asOf: "2026-11-30", verifyStatus: "unverified", sources: ["第三方 AI 会员价格对照表（2026-09）"],
+      evidence: { method: "第三方来源，官网未直接核对", date: "2026-11-30", note: "待官网定价页直接核实后升级 verified" } }
   ],
 
   // Skill 技能包（复杂/通用任务的现成能力，命中时优先于裸模型推荐）
@@ -342,7 +342,7 @@ window.SEED_DATA = {
       keywords: ["省钱", "便宜", "低成本", "高并发", "批量", "翻译", "分类", "抽取", "格式转换"],
       need: "省钱高并发", risk: false },
     { id: "longdoc", label: "长文档 / 超长上下文", icon: "≡",
-      keywords: ["长文档", "长文", "超长", "上下文", "整本书", "大文件", "1m", "4m"],
+      keywords: ["长文档", "长文", "超长", "上下文", "整本书", "大文件", "1m", "百万"],
       need: "长文档", risk: false },
     { id: "resume", label: "改简历 / 求职材料", icon: "✎",
       keywords: ["简历", "润色", "求职", "改稿", "自荐信", "求职材料", "面试自我介绍"],
@@ -383,7 +383,26 @@ window.SEED_DATA = {
   ],
 
   // 变更日志（对应 PRD 第 13 节，公开即信任资产）
-  changelog: [
+    changelog: [
+    {
+      changeId: "20261130-004", ts: "2026-11-30 10:01",
+      target: "全量数据联网核查（13 模型 + 9 产品）", level: "L1-事实型",
+      old: "22 条全部 unverified，版本号/价格/上下文为草稿信息；3 条版本过时（Claude Opus 4.7、Kimi K2、Grok 4）、2 条规格有误（Kimi K2 实为 262K 非 1M、MiniMax M3 实为 1M 非 4M）、Nano Banana 误归即梦",
+      new: "逐条核对官方定价页/公告/模型卡：13 条模型全部核实（Claude→Opus 5.5、Kimi→K3.1 Pro、MiniMax→M3.1 Flash、Grok→4.7、GLM→5.3，价格与上下文按官方更正）；8 条产品核实（可灵→4.0、即梦→Seedance 2.5、Nano Banana→谷歌）；仅 WorkBuddy 因第三方来源保持 unverified",
+      evidence: [
+        "chatgpt.com/pricing、openai.com GPT-5.5 公告",
+        "anthropic.com/pricing（Opus 5.5 $4/$20、Pro $20/Max $100）",
+        "api-docs.deepseek.com（V4-Pro 谷时 $0.66/$1.98）",
+        "bigmodel.cn/pricing（GLM-5.3 ¥8/¥28）",
+        "platform.kimi.com（K3.1 Pro ¥13/¥68，K2 退役公告）",
+        "platform.minimax.cn（M3.1-Flash ¥1/¥4）",
+        "klingai.com/app/membership、jimeng.jianying.com 会员页",
+        "midjourney.com/pricing、runway.com/pricing、cursor.com",
+        "Nano Banana 2.1 官方模型卡（Google DeepMind，2026-10）"
+      ],
+      confirmedBy: "AI 联网核查（官方页面），用户指令驱动", status: "done",
+      note: "全部条目 asOf 更新为 2026-11-30；能力描述仍为资料整理未实测，界面提示已同步"
+    },
     {
       changeId: "20261127-001", ts: "2026-11-27 19:00",
       target: "seed（全量初始化）", level: "L3-待核实",
