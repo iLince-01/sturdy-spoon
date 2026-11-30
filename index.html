@@ -269,7 +269,7 @@
   <div class="footer" id="footer"></div>
 </div>
 
-<script src="data/seed.js?v=20261130e-verified"></script>
+<script src="data/seed.js?v=20261130f-skilllink"></script>
 <script>
 (function(){
   var D = window.SEED_DATA;
@@ -312,6 +312,7 @@
   // 简历场景细分路由（依据用户 2026-11-30 提供的参考）
   function resumeSubNeed(text){
     var t = (text||'').toLowerCase();
+    if(/面试|面经|自我介绍/.test(t)) return '面试准备';
     if(/英文|外企|海外|出国|english|linkedin/.test(t)) return '英文简历';
     if(/逻辑|结构|star|跳槽|大厂|换工作|梳理经历/.test(t)) return '经历结构化';
     if(/联网|查|薪资|术语|行业|水位|行情|对标/.test(t)) return '联网调研';
