@@ -16,7 +16,7 @@ window.SEED_DATA = {
     tagline: "不列得最全，只推荐经得起验证的",
     dataAsOf: "2026-11-30（已联网核查定价与版本）",
     lastChangelog: "2026-11-30",
-    verifyNotice: "定价与版本已于 2026-11-30 联网核查官方页面；能力描述为资料整理未实测，使用前请以官网实时信息为准"
+    verifyNotice: "定价与版本已于 2026-11-30 联网核查官方页面；另可开启联网实时搜索 GitHub 上的真实 Skill；能力描述为资料整理未实测，请以官网实时信息为准"
   },
 
   // 模型能力向量（对应 PRD 第 6 节 models.yaml）
@@ -585,6 +585,20 @@ window.SEED_DATA = {
       evidence: ["用户反馈：推荐去ai味skill 为什么没有联网搜索推荐的 skill"],
       confirmedBy: "用户反馈驱动", status: "done",
       note: "场景关键词用小写匹配，英文 AI 大小写均可命中"
+    },
+    {
+      changeId: "20261130-009", ts: "2026-11-30 12:30",
+      target: "新增联网搜索层（零后端）+ 多用户可用", level: "L2-判断型",
+      old: "推荐完全靠本地写死的关键词规则，换个说法就漏；且只能靠作者手动补规则，其他用户无法获得实时信息",
+      new: "浏览器直连 GitHub 仓库搜索 API（CORS 已验证，无需 Key/服务器），本地规则出结果的同时异步搜索真实 Skill 补充在下方；本地没命中时联网搜索成为主结果；sessionStorage 缓存省额度；联网失败自动降级不影响本地；高风险任务不联网",
+      evidence: [
+        "实测 GitHub API 返回 Access-Control-Allow-Origin: *，浏览器可直连",
+        "实测 npm registry 同样允许跨域",
+        "端到端验证：去ai味→UI design skill、改简历→resume skill、做PPT→pptx skill 均命中",
+        "真实浏览器截图确认联网区块正常渲染"
+      ],
+      confirmedBy: "用户要求联网搜索 + 其他用户可用", status: "done",
+      note: "GitHub 匿名额度 60 次/小时/IP，用 sessionStorage 缓存缓解；真语义识别仍需 LLM，此为搜索相关性兜底"
     }
   ]
 };
