@@ -373,7 +373,7 @@ window.SEED_DATA = {
     { id: "oskill-frontend-design", name: "Frontend Design（官方 Skill）", category: "skill", tier: "skill",
       oneLiner: "告别“AI 感”UI：强制 OKLCH 色彩体系、对比度与非模板化设计",
       howTo: "终端运行 npx skills add anthropics/skills@frontend-design",
-      bestFor: ["开发应用", "编程", "找Skill"],
+      bestFor: ["开发应用", "编程", "找Skill", "去AI味"],
       strengths: ["去 AI 感 UI", "安装量 27 万+", "Anthropic 官方出品"],
       pricing: { type: "开源免费", free: "开源免费", paid: "—", note: "" },
       asOf: "2026-11-30", verifyStatus: "verified", sources: ["anthropics/skills 仓库 frontend-design 子目录", "社区实测推荐文（2026-11-30 核对）"],
@@ -383,7 +383,7 @@ window.SEED_DATA = {
     { id: "oskill-web-review", name: "Web Design Guidelines（Vercel 官方 Skill）", category: "skill", tier: "skill",
       oneLiner: "100+ 条可访问性与现代设计规则，自动审查 Web 代码",
       howTo: "终端运行 npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines",
-      bestFor: ["开发应用", "编程", "找Skill"],
+      bestFor: ["开发应用", "编程", "找Skill", "去AI味"],
       strengths: ["Vercel 官方出品", "可访问性审查", "安装量 36 万+"],
       pricing: { type: "开源免费", free: "开源免费", paid: "—", note: "" },
       asOf: "2026-11-30", verifyStatus: "verified", sources: ["GitHub vercel-labs/agent-skills 仓库（2.2 万+ star）", "社区安装避坑指南（2026-11-30 核对）"],
@@ -463,6 +463,9 @@ window.SEED_DATA = {
     { id: "skill-auto", label: "定时 / 自动化", icon: "↻",
       keywords: ["定时", "自动化", "每天自动", "提醒我", "定期"],
       need: "自动化", risk: false },
+    { id: "deai", label: "去 AI 味 / 前端设计", icon: "✧",
+      keywords: ["去ai味", "去ai感", "ai味", "ai感", "不像ai", "ai风", "模板化", "审美", "美化页面", "前端设计", "ui设计", "界面设计", "网页好看"],
+      need: "去AI味", risk: false },
     { id: "findskill", label: "找 Skill / 技能市场", icon: "◎",
       keywords: ["找技能", "好用的skill", "推荐skill", "skill合集", "技能市场", "装skill", "安装skill", "有哪些skill", "什么skill", "skill推荐"],
       need: "找Skill", risk: false },
@@ -573,6 +576,15 @@ window.SEED_DATA = {
       evidence: ["用户反馈：skill 推荐需要有对应的下载路径"],
       confirmedBy: "用户反馈驱动", status: "done",
       note: "社区 Skill 下载入口指向 GitHub 仓库（Code → Download ZIP）与 npx 安装命令，均已联网核实"
+    },
+    {
+      changeId: "20261130-008", ts: "2026-11-30 11:42",
+      target: "新增「去 AI 味 / 前端设计」场景路由", level: "L2-判断型",
+      old: "「去ai味skill」「去AI味」「ai感太重」等说法未命中任何场景，落进通用兜底，推的是大模型而非社区 Skill",
+      new: "新增 deai 场景（关键词：去ai味/ai感/不像ai/模板化/前端设计/ui设计等）；Frontend Design 与 Web Design Guidelines 的 bestFor 加「去AI味」标签，去 AI 感需求直接命中这两个官方 Skill",
+      evidence: ["用户反馈：推荐去ai味skill 为什么没有联网搜索推荐的 skill"],
+      confirmedBy: "用户反馈驱动", status: "done",
+      note: "场景关键词用小写匹配，英文 AI 大小写均可命中"
     }
   ]
 };
